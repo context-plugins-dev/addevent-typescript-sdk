@@ -1,0 +1,33 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  propertyValidationErrorCalendarAndEventCalendarsApiSchema,
+  type PropertyValidationErrorCalendarAndEventCalendarsApi,
+} from "./property-validation-error-calendar-and-event-calendars-api.js";
+
+export type InvalidRequestBody400 = {
+  /** A UUID which can be used to troubleshoot the error. */
+  errorId?: string;
+  /** Additional information about the error. */
+  errorMessage?: string;
+  /** An array of invalid property names, and the associated reason that the property is invalid. */
+  propertyValidationErrors?: PropertyValidationErrorCalendarAndEventCalendarsApi[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const invalidRequestBody400Schema: Schema<InvalidRequestBody400> = s.object<InvalidRequestBody400>(
+  {
+    errorId: s.optional(s.string()),
+    errorMessage: s.optional(s.string()),
+    propertyValidationErrors: s.optional(
+      s.array(s.lazy(() => propertyValidationErrorCalendarAndEventCalendarsApiSchema)),
+    ),
+    _keysMap: {
+      errorId: "error_id",
+      errorMessage: "error_message",
+      propertyValidationErrors: "property_validation_errors",
+    },
+  },
+  { additionalProperties: s.json() },
+);
