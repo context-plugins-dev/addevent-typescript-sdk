@@ -15,7 +15,7 @@ Accessor: `client.calendars` · Source: `src/resources/calendars.ts` · 5 operat
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `Calendar`
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `Calendars.CreateCalendarError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidRequestBody1400"` [400] `InvalidRequestBody1400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidRequestBodyModel400"` [400] `InvalidRequestBodyModel400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Calendars.CreateCalendarRequest` (1):
 
@@ -27,7 +27,7 @@ Accessor: `client.calendars` · Source: `src/resources/calendars.ts` · 5 operat
 | --- | --- | --- |
 | `CalendarInput` | `calendarInputSchema` | `src/models/calendar-input.ts` |
 | `Calendar` | `calendarSchema` | `src/models/calendar.ts` |
-| `InvalidRequestBody1400` | `invalidRequestBody1400Schema` | `src/models/invalid-request-body1400.ts` |
+| `InvalidRequestBodyModel400` | `invalidRequestBodyModel400Schema` | `src/models/invalid-request-body-model400.ts` |
 
 ### deleteCalendar
 
@@ -74,7 +74,7 @@ Accessor: `client.calendars` · Source: `src/resources/calendars.ts` · 5 operat
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CalendarSearch200`
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `Calendars.SearchCalendarsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidQueryParameters1400"` [400] `InvalidQueryParameters1400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidQueryParametersSearchCalendars400"` [400] `InvalidQueryParametersSearchCalendars400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Calendars.SearchCalendarsRequest` (5):
 
@@ -91,7 +91,7 @@ Accessor: `client.calendars` · Source: `src/resources/calendars.ts` · 5 operat
 | `SortByCalendarAndEventCalendarsApi` | `sortByCalendarAndEventCalendarsApiSchema` | `src/models/sort-by-calendar-and-event-calendars-api.ts` |
 | `SortOrder` | `sortOrderSchema` | `src/models/sort-order.ts` |
 | `CalendarSearch200` | `calendarSearch200Schema` | `src/models/calendar-search200.ts` |
-| `InvalidQueryParameters1400` | `invalidQueryParameters1400Schema` | `src/models/invalid-query-parameters1400.ts` |
+| `InvalidQueryParametersSearchCalendars400` | `invalidQueryParametersSearchCalendars400Schema` | `src/models/invalid-query-parameters-search-calendars400.ts` |
 
 ### updateCalendar
 
@@ -102,7 +102,7 @@ Accessor: `client.calendars` · Source: `src/resources/calendars.ts` · 5 operat
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `Calendar`
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `Calendars.UpdateCalendarError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidRequestBody1400"` [400] `InvalidRequestBody1400` · `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidRequestBodyModel400"` [400] `InvalidRequestBodyModel400` · `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Calendars.UpdateCalendarRequest` (2):
 
@@ -115,5 +115,5 @@ Accessor: `client.calendars` · Source: `src/resources/calendars.ts` · 5 operat
 | --- | --- | --- |
 | `CalendarInput` | `calendarInputSchema` | `src/models/calendar-input.ts` |
 | `Calendar` | `calendarSchema` | `src/models/calendar.ts` |
-| `InvalidRequestBody1400` | `invalidRequestBody1400Schema` | `src/models/invalid-request-body1400.ts` |
+| `InvalidRequestBodyModel400` | `invalidRequestBodyModel400Schema` | `src/models/invalid-request-body-model400.ts` |
 

@@ -5,7 +5,7 @@ import {
   type PropertyValidationErrorCalendarAndEventCalendarsApi,
 } from "./property-validation-error-calendar-and-event-calendars-api.js";
 
-export type InvalidRequestBody1400 = {
+export type InvalidRequestBodyModel400 = {
   /** A UUID which can be used to troubleshoot the error. */
   errorId?: string;
   /** Additional information about the error. */
@@ -16,18 +16,19 @@ export type InvalidRequestBody1400 = {
   additionalProperties?: Record<string, JsonValue>;
 };
 
-export const invalidRequestBody1400Schema: Schema<InvalidRequestBody1400> = s.object<InvalidRequestBody1400>(
-  {
-    errorId: s.optional(s.string()),
-    errorMessage: s.optional(s.string()),
-    propertyValidationErrors: s.optional(
-      s.array(s.lazy(() => propertyValidationErrorCalendarAndEventCalendarsApiSchema)),
-    ),
-    _keysMap: {
-      errorId: "error_id",
-      errorMessage: "error_message",
-      propertyValidationErrors: "property_validation_errors",
+export const invalidRequestBodyModel400Schema: Schema<InvalidRequestBodyModel400> =
+  s.object<InvalidRequestBodyModel400>(
+    {
+      errorId: s.optional(s.string()),
+      errorMessage: s.optional(s.string()),
+      propertyValidationErrors: s.optional(
+        s.array(s.lazy(() => propertyValidationErrorCalendarAndEventCalendarsApiSchema)),
+      ),
+      _keysMap: {
+        errorId: "error_id",
+        errorMessage: "error_message",
+        propertyValidationErrors: "property_validation_errors",
+      },
     },
-  },
-  { additionalProperties: s.json() },
-);
+    { additionalProperties: s.json() },
+  );

@@ -15,7 +15,7 @@ Accessor: `client.rsvpAttendees` · Source: `src/resources/rsvp-attendees.ts` ·
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `Attendee`
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `RsvpAttendees.CreateRsvpAttendeeError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidRequestBody1400"` [400] `InvalidRequestBody1400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidRequestBodyModel400"` [400] `InvalidRequestBodyModel400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RsvpAttendees.CreateRsvpAttendeeRequest` (2):
 
@@ -28,7 +28,7 @@ Accessor: `client.rsvpAttendees` · Source: `src/resources/rsvp-attendees.ts` ·
 | --- | --- | --- |
 | `AttendeeInput` | `attendeeInputSchema` | `src/models/attendee-input.ts` |
 | `Attendee` | `attendeeSchema` | `src/models/attendee.ts` |
-| `InvalidRequestBody1400` | `invalidRequestBody1400Schema` | `src/models/invalid-request-body1400.ts` |
+| `InvalidRequestBodyModel400` | `invalidRequestBodyModel400Schema` | `src/models/invalid-request-body-model400.ts` |
 
 ### deleteRsvpAttendee
 
@@ -75,7 +75,7 @@ Accessor: `client.rsvpAttendees` · Source: `src/resources/rsvp-attendees.ts` ·
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `AttendeeSearch200`
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `RsvpAttendees.SearchRsvpAttendeesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidQueryParameters1400"` [400] `InvalidQueryParameters1400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidQueryParametersSearchRsvpAttendees400"` [400] `InvalidQueryParametersSearchRsvpAttendees400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RsvpAttendees.SearchRsvpAttendeesRequest` (7):
 
@@ -83,7 +83,7 @@ Accessor: `client.rsvpAttendees` · Source: `src/resources/rsvp-attendees.ts` ·
 | --- | --- | --- | --- | --- | --- | --- |
 | `calendarIds` | `query` | `calendar_ids` | `string[]` | no | — | `csv` |
 | `eventIds` | `query` | `event_ids` | `string[]` | no | — | `csv` |
-| `attending` | `query` | — | `Attending1[]` | no | — | — |
+| `attending` | `query` | — | `AttendingSearchRsvpAttendees[]` | no | — | — |
 | `page` | `query` | — | `number` | no | `1` | — |
 | `pageSize` | `query` | `page_size` | `number` | no | `10` | — |
 | `sortBy` | `query` | `sort_by` | `SortByCalendarAndEventRsvpAttendeesApi` | no | `SortByCalendarAndEventRsvpAttendeesApi.Created` | — |
@@ -91,11 +91,11 @@ Accessor: `client.rsvpAttendees` · Source: `src/resources/rsvp-attendees.ts` ·
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Attending1` | `attending1Schema` | `src/models/attending1.ts` |
+| `AttendingSearchRsvpAttendees` | `attendingSearchRsvpAttendeesSchema` | `src/models/attending-search-rsvp-attendees.ts` |
 | `SortByCalendarAndEventRsvpAttendeesApi` | `sortByCalendarAndEventRsvpAttendeesApiSchema` | `src/models/sort-by-calendar-and-event-rsvp-attendees-api.ts` |
 | `SortOrder` | `sortOrderSchema` | `src/models/sort-order.ts` |
 | `AttendeeSearch200` | `attendeeSearch200Schema` | `src/models/attendee-search200.ts` |
-| `InvalidQueryParameters1400` | `invalidQueryParameters1400Schema` | `src/models/invalid-query-parameters1400.ts` |
+| `InvalidQueryParametersSearchRsvpAttendees400` | `invalidQueryParametersSearchRsvpAttendees400Schema` | `src/models/invalid-query-parameters-search-rsvp-attendees400.ts` |
 
 ### updateRsvpAttendee
 
@@ -106,7 +106,7 @@ Accessor: `client.rsvpAttendees` · Source: `src/resources/rsvp-attendees.ts` ·
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `Attendee`
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `RsvpAttendees.UpdateRsvpAttendeeError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidRequestBody1400"` [400] `InvalidRequestBody1400` · `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidRequestBodyModel400"` [400] `InvalidRequestBodyModel400` · `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RsvpAttendees.UpdateRsvpAttendeeRequest` (2):
 
@@ -119,5 +119,5 @@ Accessor: `client.rsvpAttendees` · Source: `src/resources/rsvp-attendees.ts` ·
 | --- | --- | --- |
 | `AttendeeInput` | `attendeeInputSchema` | `src/models/attendee-input.ts` |
 | `Attendee` | `attendeeSchema` | `src/models/attendee.ts` |
-| `InvalidRequestBody1400` | `invalidRequestBody1400Schema` | `src/models/invalid-request-body1400.ts` |
+| `InvalidRequestBodyModel400` | `invalidRequestBodyModel400Schema` | `src/models/invalid-request-body-model400.ts` |
 

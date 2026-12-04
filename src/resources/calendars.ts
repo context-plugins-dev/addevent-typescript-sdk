@@ -15,13 +15,13 @@ import {
 import { calendarSearch200Schema, type CalendarSearch200 } from "../models/calendar-search200.js";
 import { calendarSchema, type Calendar } from "../models/calendar.js";
 import {
-  invalidQueryParameters1400Schema,
-  type InvalidQueryParameters1400,
-} from "../models/invalid-query-parameters1400.js";
+  invalidQueryParametersSearchCalendars400Schema,
+  type InvalidQueryParametersSearchCalendars400,
+} from "../models/invalid-query-parameters-search-calendars400.js";
 import {
-  invalidRequestBody1400Schema,
-  type InvalidRequestBody1400,
-} from "../models/invalid-request-body1400.js";
+  invalidRequestBodyModel400Schema,
+  type InvalidRequestBodyModel400,
+} from "../models/invalid-request-body-model400.js";
 import {
   SortByCalendarAndEventCalendarsApi,
   sortByCalendarAndEventCalendarsApiSchema,
@@ -258,13 +258,13 @@ export namespace Calendars {
   };
 
   export class CreateCalendarError extends ApiError {
-    declare readonly payload: Declared<"invalidRequestBody1400", InvalidRequestBody1400> | Undeclared;
+    declare readonly payload: Declared<"invalidRequestBodyModel400", InvalidRequestBodyModel400> | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateCalendarError> = [
       {
         on: 400,
-        kind: "invalidRequestBody1400",
-        decode: { kind: "json", schema: invalidRequestBody1400Schema },
+        kind: "invalidRequestBodyModel400",
+        decode: { kind: "json", schema: invalidRequestBodyModel400Schema },
       },
     ];
   }
@@ -350,13 +350,15 @@ export namespace Calendars {
   );
 
   export class SearchCalendarsError extends ApiError {
-    declare readonly payload: Declared<"invalidQueryParameters1400", InvalidQueryParameters1400> | Undeclared;
+    declare readonly payload:
+      | Declared<"invalidQueryParametersSearchCalendars400", InvalidQueryParametersSearchCalendars400>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchCalendarsError> = [
       {
         on: 400,
-        kind: "invalidQueryParameters1400",
-        decode: { kind: "json", schema: invalidQueryParameters1400Schema },
+        kind: "invalidQueryParametersSearchCalendars400",
+        decode: { kind: "json", schema: invalidQueryParametersSearchCalendars400Schema },
       },
     ];
   }
@@ -376,15 +378,15 @@ export namespace Calendars {
 
   export class UpdateCalendarError extends ApiError {
     declare readonly payload:
-      | Declared<"invalidRequestBody1400", InvalidRequestBody1400>
+      | Declared<"invalidRequestBodyModel400", InvalidRequestBodyModel400>
       | Declared<"error404", undefined>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateCalendarError> = [
       {
         on: 400,
-        kind: "invalidRequestBody1400",
-        decode: { kind: "json", schema: invalidRequestBody1400Schema },
+        kind: "invalidRequestBodyModel400",
+        decode: { kind: "json", schema: invalidRequestBodyModel400Schema },
       },
       { on: 404, kind: "error404", decode: { kind: "empty" } },
     ];

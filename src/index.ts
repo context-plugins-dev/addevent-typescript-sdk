@@ -19,14 +19,34 @@ export {
   type InvalidQueryParameters400,
 } from "./models/invalid-query-parameters400.js";
 export {
-  invalidQueryParameters1400Schema,
-  type InvalidQueryParameters1400,
-} from "./models/invalid-query-parameters1400.js";
+  invalidQueryParametersCalendarAndEventCalendarsApi400Schema,
+  type InvalidQueryParametersCalendarAndEventCalendarsApi400,
+} from "./models/invalid-query-parameters-calendar-and-event-calendars-api400.js";
+export {
+  invalidQueryParametersModel400Schema,
+  type InvalidQueryParametersModel400,
+} from "./models/invalid-query-parameters-model400.js";
+export {
+  invalidQueryParametersSearchCalendarSubscribers400Schema,
+  type InvalidQueryParametersSearchCalendarSubscribers400,
+} from "./models/invalid-query-parameters-search-calendar-subscribers400.js";
+export {
+  invalidQueryParametersSearchCalendars400Schema,
+  type InvalidQueryParametersSearchCalendars400,
+} from "./models/invalid-query-parameters-search-calendars400.js";
+export {
+  invalidQueryParametersSearchEvents400Schema,
+  type InvalidQueryParametersSearchEvents400,
+} from "./models/invalid-query-parameters-search-events400.js";
+export {
+  invalidQueryParametersSearchRsvpAttendees400Schema,
+  type InvalidQueryParametersSearchRsvpAttendees400,
+} from "./models/invalid-query-parameters-search-rsvp-attendees400.js";
 export { invalidRequestBody400Schema, type InvalidRequestBody400 } from "./models/invalid-request-body400.js";
 export {
-  invalidRequestBody1400Schema,
-  type InvalidRequestBody1400,
-} from "./models/invalid-request-body1400.js";
+  invalidRequestBodyModel400Schema,
+  type InvalidRequestBodyModel400,
+} from "./models/invalid-request-body-model400.js";
 export { Attending, attendingSchema } from "./models/attending.js";
 export { FreeBusy, freeBusySchema } from "./models/free-busy.js";
 export { Notify, notifySchema } from "./models/notify.js";
@@ -35,6 +55,10 @@ export {
   type PropertyValidationError,
 } from "./models/property-validation-error.js";
 export {
+  propertyValidationError400InvalidQueryParametersSchema,
+  type PropertyValidationError400InvalidQueryParameters,
+} from "./models/property-validation-error400-invalid-query-parameters.js";
+export {
   propertyValidationErrorCalendarAndEventCalendarsApiSchema,
   type PropertyValidationErrorCalendarAndEventCalendarsApi,
 } from "./models/property-validation-error-calendar-and-event-calendars-api.js";
@@ -42,7 +66,10 @@ export { rsvpSchema, type Rsvp } from "./models/rsvp.js";
 export { WeekdayBegin, weekdayBeginSchema } from "./models/weekday-begin.js";
 export { attendeeSchema, type Attendee } from "./models/attendee.js";
 export { attendeeInputSchema, type AttendeeInput } from "./models/attendee-input.js";
-export { Attending1, attending1Schema } from "./models/attending1.js";
+export {
+  AttendingSearchRsvpAttendees,
+  attendingSearchRsvpAttendeesSchema,
+} from "./models/attending-search-rsvp-attendees.js";
 export { calendarSchema, type Calendar } from "./models/calendar.js";
 export { calendarInputSchema, type CalendarInput } from "./models/calendar-input.js";
 export { calendarStatsSchema, type CalendarStats } from "./models/calendar-stats.js";
@@ -74,7 +101,7 @@ export { subscriberSchema, type Subscriber } from "./models/subscriber.js";
 export { templateSchema, type Template } from "./models/template.js";
 export { timezoneSchema, type Timezone } from "./models/timezone.js";
 export { Type, typeSchema } from "./models/type.js";
-export { Type1, type1Schema } from "./models/type1.js";
+export { TypeListEventTemplates, typeListEventTemplatesSchema } from "./models/type-list-event-templates.js";
 
 export {
   CoreError as AddeventError,

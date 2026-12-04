@@ -6,13 +6,13 @@ import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
 import {
-  invalidQueryParameters1400Schema,
-  type InvalidQueryParameters1400,
-} from "../models/invalid-query-parameters1400.js";
+  invalidQueryParametersModel400Schema,
+  type InvalidQueryParametersModel400,
+} from "../models/invalid-query-parameters-model400.js";
 import { rsvpFormSchema, type RsvpForm } from "../models/rsvp-form.js";
 import { templateSchema, type Template } from "../models/template.js";
+import { TypeListEventTemplates, typeListEventTemplatesSchema } from "../models/type-list-event-templates.js";
 import { Type, typeSchema } from "../models/type.js";
-import { Type1, type1Schema } from "../models/type1.js";
 import type { Servers } from "../servers.js";
 
 export class Templates {
@@ -90,7 +90,13 @@ export class Templates {
         urlTemplate: this.#servers.default("/events/templates"),
         auth: this.#auth.bearerAuth,
         pathParams: [],
-        query: [{ name: "type", value: request.type, schema: s.defaulted(type1Schema, Type1.EventLanding) }],
+        query: [
+          {
+            name: "type",
+            value: request.type,
+            schema: s.defaulted(typeListEventTemplatesSchema, TypeListEventTemplates.EventLanding),
+          },
+        ],
         headers: [],
         body: { kind: "empty" },
       },
@@ -149,13 +155,15 @@ export namespace Templates {
   };
 
   export class ListCalendarTemplatesError extends ApiError {
-    declare readonly payload: Declared<"invalidQueryParameters1400", InvalidQueryParameters1400> | Undeclared;
+    declare readonly payload:
+      | Declared<"invalidQueryParametersModel400", InvalidQueryParametersModel400>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ListCalendarTemplatesError> = [
       {
         on: 400,
-        kind: "invalidQueryParameters1400",
-        decode: { kind: "json", schema: invalidQueryParameters1400Schema },
+        kind: "invalidQueryParametersModel400",
+        decode: { kind: "json", schema: invalidQueryParametersModel400Schema },
       },
     ];
   }
@@ -164,19 +172,21 @@ export namespace Templates {
     /**
      * The type of event template to return. The only allowed value is `event-landing`.
      *
-     * @default Type1.EventLanding
+     * @default TypeListEventTemplates.EventLanding
      */
-    type?: Type1;
+    type?: TypeListEventTemplates;
   };
 
   export class ListEventTemplatesError extends ApiError {
-    declare readonly payload: Declared<"invalidQueryParameters1400", InvalidQueryParameters1400> | Undeclared;
+    declare readonly payload:
+      | Declared<"invalidQueryParametersModel400", InvalidQueryParametersModel400>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ListEventTemplatesError> = [
       {
         on: 400,
-        kind: "invalidQueryParameters1400",
-        decode: { kind: "json", schema: invalidQueryParameters1400Schema },
+        kind: "invalidQueryParametersModel400",
+        decode: { kind: "json", schema: invalidQueryParametersModel400Schema },
       },
     ];
   }

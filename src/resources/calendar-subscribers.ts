@@ -8,9 +8,9 @@ import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 import {
-  invalidQueryParameters1400Schema,
-  type InvalidQueryParameters1400,
-} from "../models/invalid-query-parameters1400.js";
+  invalidQueryParametersSearchCalendarSubscribers400Schema,
+  type InvalidQueryParametersSearchCalendarSubscribers400,
+} from "../models/invalid-query-parameters-search-calendar-subscribers400.js";
 import { SortBy, sortBySchema } from "../models/sort-by.js";
 import { SortOrder, sortOrderSchema } from "../models/sort-order.js";
 import { statusSchema, type Status } from "../models/status.js";
@@ -255,13 +255,18 @@ export namespace CalendarSubscribers {
     );
 
   export class SearchCalendarSubscribersError extends ApiError {
-    declare readonly payload: Declared<"invalidQueryParameters1400", InvalidQueryParameters1400> | Undeclared;
+    declare readonly payload:
+      | Declared<
+          "invalidQueryParametersSearchCalendarSubscribers400",
+          InvalidQueryParametersSearchCalendarSubscribers400
+        >
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchCalendarSubscribersError> = [
       {
         on: 400,
-        kind: "invalidQueryParameters1400",
-        decode: { kind: "json", schema: invalidQueryParameters1400Schema },
+        kind: "invalidQueryParametersSearchCalendarSubscribers400",
+        decode: { kind: "json", schema: invalidQueryParametersSearchCalendarSubscribers400Schema },
       },
     ];
   }

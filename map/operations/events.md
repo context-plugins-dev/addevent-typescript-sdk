@@ -15,7 +15,7 @@ Accessor: `client.events` · Source: `src/resources/events.ts` · 5 operations �
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `Event`
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `Events.CreateEventError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidRequestBody1400"` [400] `InvalidRequestBody1400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidRequestBodyModel400"` [400] `InvalidRequestBodyModel400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Events.CreateEventRequest` (1):
 
@@ -27,7 +27,7 @@ Accessor: `client.events` · Source: `src/resources/events.ts` · 5 operations �
 | --- | --- | --- |
 | `EventInput` | `eventInputSchema` | `src/models/event-input.ts` |
 | `Event` | `eventSchema` | `src/models/event.ts` |
-| `InvalidRequestBody1400` | `invalidRequestBody1400Schema` | `src/models/invalid-request-body1400.ts` |
+| `InvalidRequestBodyModel400` | `invalidRequestBodyModel400Schema` | `src/models/invalid-request-body-model400.ts` |
 
 ### deleteEvent
 
@@ -74,7 +74,7 @@ Accessor: `client.events` · Source: `src/resources/events.ts` · 5 operations �
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `EventSearch200`
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `Events.SearchEventsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidQueryParameters1400"` [400] `InvalidQueryParameters1400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidQueryParametersSearchEvents400"` [400] `InvalidQueryParametersSearchEvents400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Events.SearchEventsRequest` (11):
 
@@ -97,7 +97,7 @@ Accessor: `client.events` · Source: `src/resources/events.ts` · 5 operations �
 | `SortByCalendarAndEventEventsApi` | `sortByCalendarAndEventEventsApiSchema` | `src/models/sort-by-calendar-and-event-events-api.ts` |
 | `SortOrder` | `sortOrderSchema` | `src/models/sort-order.ts` |
 | `EventSearch200` | `eventSearch200Schema` | `src/models/event-search200.ts` |
-| `InvalidQueryParameters1400` | `invalidQueryParameters1400Schema` | `src/models/invalid-query-parameters1400.ts` |
+| `InvalidQueryParametersSearchEvents400` | `invalidQueryParametersSearchEvents400Schema` | `src/models/invalid-query-parameters-search-events400.ts` |
 
 ### updateEvent
 
@@ -108,7 +108,7 @@ Accessor: `client.events` · Source: `src/resources/events.ts` · 5 operations �
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `Event`
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `Events.UpdateEventError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidRequestBody1400"` [400] `InvalidRequestBody1400` · `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidRequestBodyModel400"` [400] `InvalidRequestBodyModel400` · `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Events.UpdateEventRequest` (2):
 
@@ -121,5 +121,5 @@ Accessor: `client.events` · Source: `src/resources/events.ts` · 5 operations �
 | --- | --- | --- |
 | `EventInputUpdate` | `eventInputUpdateSchema` | `src/models/event-input-update.ts` |
 | `Event` | `eventSchema` | `src/models/event.ts` |
-| `InvalidRequestBody1400` | `invalidRequestBody1400Schema` | `src/models/invalid-request-body1400.ts` |
+| `InvalidRequestBodyModel400` | `invalidRequestBodyModel400Schema` | `src/models/invalid-request-body-model400.ts` |
 

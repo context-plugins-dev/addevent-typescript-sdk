@@ -14,15 +14,18 @@ import {
 } from "../models/attendee-input.js";
 import { attendeeSearch200InternalSchema, type AttendeeSearch200 } from "../models/attendee-search200.js";
 import { attendeeInternalSchema, type Attendee } from "../models/attendee.js";
-import { attending1Schema, type Attending1 } from "../models/attending1.js";
 import {
-  invalidQueryParameters1400Schema,
-  type InvalidQueryParameters1400,
-} from "../models/invalid-query-parameters1400.js";
+  attendingSearchRsvpAttendeesSchema,
+  type AttendingSearchRsvpAttendees,
+} from "../models/attending-search-rsvp-attendees.js";
 import {
-  invalidRequestBody1400Schema,
-  type InvalidRequestBody1400,
-} from "../models/invalid-request-body1400.js";
+  invalidQueryParametersSearchRsvpAttendees400Schema,
+  type InvalidQueryParametersSearchRsvpAttendees400,
+} from "../models/invalid-query-parameters-search-rsvp-attendees400.js";
+import {
+  invalidRequestBodyModel400Schema,
+  type InvalidRequestBodyModel400,
+} from "../models/invalid-request-body-model400.js";
 import {
   SortByCalendarAndEventRsvpAttendeesApi,
   sortByCalendarAndEventRsvpAttendeesApiSchema,
@@ -195,7 +198,7 @@ export class RsvpAttendees {
           {
             name: "attending",
             value: request.attending,
-            schema: s.optional(s.array(s.lazy(() => attending1Schema))),
+            schema: s.optional(s.array(s.lazy(() => attendingSearchRsvpAttendeesSchema))),
           },
           { name: "page", value: request.page, schema: s.defaulted(s.int(), 1) },
           { name: "page_size", value: request.pageSize, schema: s.defaulted(s.int(), 10) },
@@ -279,13 +282,13 @@ export namespace RsvpAttendees {
   );
 
   export class CreateRsvpAttendeeError extends ApiError {
-    declare readonly payload: Declared<"invalidRequestBody1400", InvalidRequestBody1400> | Undeclared;
+    declare readonly payload: Declared<"invalidRequestBodyModel400", InvalidRequestBodyModel400> | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateRsvpAttendeeError> = [
       {
         on: 400,
-        kind: "invalidRequestBody1400",
-        decode: { kind: "json", schema: invalidRequestBody1400Schema },
+        kind: "invalidRequestBodyModel400",
+        decode: { kind: "json", schema: invalidRequestBodyModel400Schema },
       },
     ];
   }
@@ -337,7 +340,7 @@ export namespace RsvpAttendees {
      * Only return attendees that RSVP'd with a specific response. Allowed values are `going`,
      * `maybe`, `not-going`.
      */
-    attending?: Attending1[];
+    attending?: AttendingSearchRsvpAttendees[];
     /** Page number of the search results. The first page of results is `page=1`. @default 1 */
     page?: number;
     /**
@@ -368,7 +371,7 @@ export namespace RsvpAttendees {
     s.object<SearchRsvpAttendeesRequest>({
       calendarIds: s.optional(s.array(s.string().check(s.pattern("^\\S+$")))),
       eventIds: s.optional(s.array(s.string().check(s.pattern("^\\S+$")))),
-      attending: s.optional(s.array(s.lazy(() => attending1Schema))),
+      attending: s.optional(s.array(s.lazy(() => attendingSearchRsvpAttendeesSchema))),
       page: s.defaulted(s.int().check(s.gte(1)), 1),
       pageSize: s.defaulted(s.int().check(s.gte(1), s.lte(20)), 10),
       sortBy: s.defaulted(
@@ -380,13 +383,15 @@ export namespace RsvpAttendees {
   );
 
   export class SearchRsvpAttendeesError extends ApiError {
-    declare readonly payload: Declared<"invalidQueryParameters1400", InvalidQueryParameters1400> | Undeclared;
+    declare readonly payload:
+      | Declared<"invalidQueryParametersSearchRsvpAttendees400", InvalidQueryParametersSearchRsvpAttendees400>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchRsvpAttendeesError> = [
       {
         on: 400,
-        kind: "invalidQueryParameters1400",
-        decode: { kind: "json", schema: invalidQueryParameters1400Schema },
+        kind: "invalidQueryParametersSearchRsvpAttendees400",
+        decode: { kind: "json", schema: invalidQueryParametersSearchRsvpAttendees400Schema },
       },
     ];
   }
@@ -406,15 +411,15 @@ export namespace RsvpAttendees {
 
   export class UpdateRsvpAttendeeError extends ApiError {
     declare readonly payload:
-      | Declared<"invalidRequestBody1400", InvalidRequestBody1400>
+      | Declared<"invalidRequestBodyModel400", InvalidRequestBodyModel400>
       | Declared<"error404", undefined>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateRsvpAttendeeError> = [
       {
         on: 400,
-        kind: "invalidRequestBody1400",
-        decode: { kind: "json", schema: invalidRequestBody1400Schema },
+        kind: "invalidRequestBodyModel400",
+        decode: { kind: "json", schema: invalidRequestBodyModel400Schema },
       },
       { on: 404, kind: "error404", decode: { kind: "empty" } },
     ];

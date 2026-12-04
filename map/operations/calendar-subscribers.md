@@ -51,7 +51,7 @@ Accessor: `client.calendarSubscribers` · Source: `src/resources/calendar-subscr
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `SubscriberSearch200`
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `CalendarSubscribers.SearchCalendarSubscribersError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidQueryParameters1400"` [400] `InvalidQueryParameters1400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidQueryParametersSearchCalendarSubscribers400"` [400] `InvalidQueryParametersSearchCalendarSubscribers400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `CalendarSubscribers.SearchCalendarSubscribersRequest` (6):
 
@@ -70,5 +70,5 @@ Accessor: `client.calendarSubscribers` · Source: `src/resources/calendar-subscr
 | `SortBy` | `sortBySchema` | `src/models/sort-by.ts` |
 | `SortOrder` | `sortOrderSchema` | `src/models/sort-order.ts` |
 | `SubscriberSearch200` | `subscriberSearch200Schema` | `src/models/subscriber-search200.ts` |
-| `InvalidQueryParameters1400` | `invalidQueryParameters1400Schema` | `src/models/invalid-query-parameters1400.ts` |
+| `InvalidQueryParametersSearchCalendarSubscribers400` | `invalidQueryParametersSearchCalendarSubscribers400Schema` | `src/models/invalid-query-parameters-search-calendar-subscribers400.ts` |
 

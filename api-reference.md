@@ -1567,7 +1567,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>calendarIds?</code> | <code>string[]</code> | Comma-separated list of calendar IDs. Limits search results to those specific calendars. |
 | <code>eventIds?</code> | <code>string[]</code> | Comma-separated list of event IDs. Limits search results to those specific events. |
-| <code>attending?</code> | <code>[Attending1](src/models/attending1.ts)[]</code> | Only return attendees that RSVP'd with a specific response. Allowed values are `going`, `maybe`, `not-going`. |
+| <code>attending?</code> | <code>[AttendingSearchRsvpAttendees](src/models/attending-search-rsvp-attendees.ts)[]</code> | Only return attendees that RSVP'd with a specific response. Allowed values are `going`, `maybe`, `not-going`. |
 | <code>page?</code> | <code>number</code> | Page number of the search results. The first page of results is `page=1`.<br>**Default**: 1 |
 | <code>pageSize?</code> | <code>number</code> | A limit on the number of objects to be returned. `page_size` must be between 1 and 20, and the default is 10.<br>**Default**: 10 |
 | <code>sortBy?</code> | <code>[SortByCalendarAndEventRsvpAttendeesApi](src/models/sort-by-calendar-and-event-rsvp-attendees-api.ts)</code> | The RSVP attendee property to sort by. Allowed values are `created`, `email`, `event_id`, or `attending`. If `sort_order` is provided, then `sort_by` must also be provided.<br>**Default**: "created" |
@@ -1845,7 +1845,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>type?</code> | <code>[Type1](src/models/type1.ts)</code> | The type of event template to return. The only allowed value is `event-landing`.<br>**Default**: "event-landing" |
+| <code>type?</code> | <code>[TypeListEventTemplates](src/models/type-list-event-templates.ts)</code> | The type of event template to return. The only allowed value is `event-landing`.<br>**Default**: "event-landing" |
 
 </dd>
 </dl>

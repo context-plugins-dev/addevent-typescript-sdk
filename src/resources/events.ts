@@ -16,13 +16,13 @@ import { eventInputInternalSchema, type EventInput } from "../models/event-input
 import { eventSearch200InternalSchema, type EventSearch200 } from "../models/event-search200.js";
 import { eventInternalSchema, type Event } from "../models/event.js";
 import {
-  invalidQueryParameters1400Schema,
-  type InvalidQueryParameters1400,
-} from "../models/invalid-query-parameters1400.js";
+  invalidQueryParametersSearchEvents400Schema,
+  type InvalidQueryParametersSearchEvents400,
+} from "../models/invalid-query-parameters-search-events400.js";
 import {
-  invalidRequestBody1400Schema,
-  type InvalidRequestBody1400,
-} from "../models/invalid-request-body1400.js";
+  invalidRequestBodyModel400Schema,
+  type InvalidRequestBodyModel400,
+} from "../models/invalid-request-body-model400.js";
 import {
   SortByCalendarAndEventEventsApi,
   sortByCalendarAndEventEventsApiSchema,
@@ -270,13 +270,13 @@ export namespace Events {
   };
 
   export class CreateEventError extends ApiError {
-    declare readonly payload: Declared<"invalidRequestBody1400", InvalidRequestBody1400> | Undeclared;
+    declare readonly payload: Declared<"invalidRequestBodyModel400", InvalidRequestBodyModel400> | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateEventError> = [
       {
         on: 400,
-        kind: "invalidRequestBody1400",
-        decode: { kind: "json", schema: invalidRequestBody1400Schema },
+        kind: "invalidRequestBodyModel400",
+        decode: { kind: "json", schema: invalidRequestBodyModel400Schema },
       },
     ];
   }
@@ -414,13 +414,15 @@ export namespace Events {
   );
 
   export class SearchEventsError extends ApiError {
-    declare readonly payload: Declared<"invalidQueryParameters1400", InvalidQueryParameters1400> | Undeclared;
+    declare readonly payload:
+      | Declared<"invalidQueryParametersSearchEvents400", InvalidQueryParametersSearchEvents400>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchEventsError> = [
       {
         on: 400,
-        kind: "invalidQueryParameters1400",
-        decode: { kind: "json", schema: invalidQueryParameters1400Schema },
+        kind: "invalidQueryParametersSearchEvents400",
+        decode: { kind: "json", schema: invalidQueryParametersSearchEvents400Schema },
       },
     ];
   }
@@ -440,15 +442,15 @@ export namespace Events {
 
   export class UpdateEventError extends ApiError {
     declare readonly payload:
-      | Declared<"invalidRequestBody1400", InvalidRequestBody1400>
+      | Declared<"invalidRequestBodyModel400", InvalidRequestBodyModel400>
       | Declared<"error404", undefined>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateEventError> = [
       {
         on: 400,
-        kind: "invalidRequestBody1400",
-        decode: { kind: "json", schema: invalidRequestBody1400Schema },
+        kind: "invalidRequestBodyModel400",
+        decode: { kind: "json", schema: invalidRequestBodyModel400Schema },
       },
       { on: 404, kind: "error404", decode: { kind: "empty" } },
     ];

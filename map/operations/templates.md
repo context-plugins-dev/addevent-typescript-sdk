@@ -14,7 +14,7 @@ Accessor: `client.templates` · Source: `src/resources/templates.ts` · 3 operat
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `Template[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `Templates.ListCalendarTemplatesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidQueryParameters1400"` [400] `InvalidQueryParameters1400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidQueryParametersModel400"` [400] `InvalidQueryParametersModel400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Templates.ListCalendarTemplatesRequest` (1):
 
@@ -26,7 +26,7 @@ Accessor: `client.templates` · Source: `src/resources/templates.ts` · 3 operat
 | --- | --- | --- |
 | `Type` | `typeSchema` | `src/models/type.ts` |
 | `Template` | `templateSchema` | `src/models/template.ts` |
-| `InvalidQueryParameters1400` | `invalidQueryParameters1400Schema` | `src/models/invalid-query-parameters1400.ts` |
+| `InvalidQueryParametersModel400` | `invalidQueryParametersModel400Schema` | `src/models/invalid-query-parameters-model400.ts` |
 
 ### listEventTemplates
 
@@ -36,19 +36,19 @@ Accessor: `client.templates` · Source: `src/resources/templates.ts` · 3 operat
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `Template[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AddeventError` with `kind: "api"`, an instance of `Templates.ListEventTemplatesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidQueryParameters1400"` [400] `InvalidQueryParameters1400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"invalidQueryParametersModel400"` [400] `InvalidQueryParametersModel400` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Templates.ListEventTemplatesRequest` (1):
 
 | Field | Channel | Type | Req | Default |
 | --- | --- | --- | --- | --- |
-| `type` | `query` | `Type1` | no | `Type1.EventLanding` |
+| `type` | `query` | `TypeListEventTemplates` | no | `TypeListEventTemplates.EventLanding` |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Type1` | `type1Schema` | `src/models/type1.ts` |
+| `TypeListEventTemplates` | `typeListEventTemplatesSchema` | `src/models/type-list-event-templates.ts` |
 | `Template` | `templateSchema` | `src/models/template.ts` |
-| `InvalidQueryParameters1400` | `invalidQueryParameters1400Schema` | `src/models/invalid-query-parameters1400.ts` |
+| `InvalidQueryParametersModel400` | `invalidQueryParametersModel400Schema` | `src/models/invalid-query-parameters-model400.ts` |
 
 ### listRsvpForms
 
